@@ -103,3 +103,6 @@ key = cv2.waitKey(0)
 | .png      | PNG (lossless) |
 | .bmp      | Bitmap |
 | .tiff     | TIFF |
+
+### The image is saved in grayscale mode using the ***cv2.imwrite()*** function (Look at the cute robot btw)👇 
+<p align="center"><img width="440" height="380" alt="testing" src="https://github.com/user-attachments/assets/d4bae7a6-a25c-4f38-a329-580730b53177" /></p>
