@@ -95,7 +95,7 @@ key = cv2.waitKey(0)
 * By using the if statement when the 's' key is pressed, the grayscale image will be saved at the specific location "/home/blythebit18/Desktop/OpenCV_Project/testing.png".
 * The testing.png will be the name of the save image and formats.
 
-### Common formats use to save an image:
+### Common formats used to save an image:
 
 | Extension | Format |
 |-----------|--------|
