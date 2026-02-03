@@ -108,17 +108,23 @@ key = cv2.waitKey(0)
 <p align="center"><img width="440" height="380" alt="testing" src="https://github.com/user-attachments/assets/d4bae7a6-a25c-4f38-a329-580730b53177" /></p>
 
 </hr>
+
 ### Resize an Image
 
 By the use of cv2.resize() function, the image can be scale up and down (zoom in & out).
 
+### Type of Interpolation in OpenCV
+
+
+
 | INTER_NEAREST | INTER_LINEAR (Default) | INTER_AREA |INTER_CUBIC | INTER_LANCZOS4 |
 |---------------|------------------------|------------|------------|----------------|
 |The fastest method|Balance between speed and quality|Best for image shrinking|Suite for enlarging image|Involve insignificant image enlargement|
+|Choose speed rather than quality| Commonly for zooming and shrinking | Helps to reduce aliasing|more smoother and high quality image| Very high quality result|
 
-### Type of Interpolation in OpenCV
 
-Nearest   →  ████░░░░  (blocky)
-Linear    →  ███▒▒░░   (smooth)
-Cubic     →  ██▓▓▒▒░   (very smooth)
-Lanczos   →  ██▓▓▓▒░   (sharp + smooth)
+Nearest    →  ████░░░░   (blocky)
+Area       →  ███▒▒░░░   (smooth when shrinking)
+Linear     →  ███▒▒░░    (smooth)
+Cubic      →  ██▓▓▒▒░    (very smooth)
+Lanczos    →  ██▓▓▓▒░    (sharp + smooth)
