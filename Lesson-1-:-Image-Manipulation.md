@@ -106,3 +106,15 @@ key = cv2.waitKey(0)
 
 ### The image is saved in grayscale mode using the ***cv2.imwrite()*** function (Look at the cute robot btw)👇 
 <p align="center"><img width="440" height="380" alt="testing" src="https://github.com/user-attachments/assets/d4bae7a6-a25c-4f38-a329-580730b53177" /></p>
+
+</hr>
+### Resize an Image
+
+By the use of cv2.resize() function, the image can be scale up and down.
+
+### Type of Interpolation in OpenCV
+
+Nearest   →  ████░░░░  (blocky)
+Linear    →  ███▒▒░░   (smooth)
+Cubic     →  ██▓▓▒▒░   (very smooth)
+Lanczos   →  ██▓▓▓▒░   (sharp + smooth)
