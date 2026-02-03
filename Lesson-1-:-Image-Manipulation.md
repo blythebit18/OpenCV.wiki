@@ -110,7 +110,11 @@ key = cv2.waitKey(0)
 </hr>
 ### Resize an Image
 
-By the use of cv2.resize() function, the image can be scale up and down.
+By the use of cv2.resize() function, the image can be scale up and down (zoom in & out).
+
+| INTER_NEAREST | INTER_LINEAR (Default) | INTER_AREA |INTER_CUBIC | INTER_LANCZOS4 |
+|---------------|------------------------|------------|------------|----------------|
+|The fastest method|Balance between speed and quality|Best for image shrinking|Suite for enlarging image|Involve insignificant image enlargement|
 
 ### Type of Interpolation in OpenCV
 
