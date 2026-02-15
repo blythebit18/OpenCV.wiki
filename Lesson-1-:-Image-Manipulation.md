@@ -157,6 +157,10 @@ Using this formula:
 x' = 50+30=80
 y' = 100+20=120
 
+### Example 2:
+
+
+
 So the new position is at: (80,120)
 
 ### cv2.warpAffine()
