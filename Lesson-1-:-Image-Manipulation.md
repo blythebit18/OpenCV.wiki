@@ -134,6 +134,45 @@ Cubic      →  ██▓▓▒▒░    (very smooth)
 Lanczos    →  ██▓▓▓▒░    (sharp + smooth)
 
 # Rotate an Image
+Rotate an image to a certain point at a specific angle.
 
 There are 2 method to rotate an image: 
-* By using the 
+* By using the ***cv2.getRotationMatrix2D*** with the ***cv2.warpAffine***.
+* Using the ***cv2.rotate()*** only
+
+### cv2.getRotationMatrix2D()
+
+This function need 3 parameter:
+* center: is an origin to rotate the image (if fail to specify, the origin will be at top-left corner (0,0)
+* angle: The image will rotate in how much degrees.
+* scale: 1 is equal to original image size rather than 0 is shrink and 2 is in zoom in condition.
+
+### Example:
+Given:
+* Original pixel (x,y) = (50,100)
+* tx = 30
+* ty = 20
+Using this formula:
+
+x' = 50+30=80
+y' = 100+20=120
+
+So the new position is at: (80,120)
+
+### cv2.warpAffine()
+This function need 3 parameter:
+* img : Takes the original image matrix
+* matrix : Moves every pixel according to the specify matrix (from cv2.getRotationMatrix2D())
+* size : Create a new transformation image according to the size.
+
+### Summary:
+```Python
+cv2.getRotationMatrix2D
+```
+will asign the image matrix according to the parameter
+```Python
+cv2.warpAffine()
+```
+warp things up! 👍 
+
+### cv2.rotate()
