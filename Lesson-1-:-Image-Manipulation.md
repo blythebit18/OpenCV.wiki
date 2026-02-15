@@ -113,7 +113,7 @@ key = cv2.waitKey(0)
 
 </hr>
 
-### Resize an Image
+# Resize an Image
 
 By the use of cv2.resize() function, the image can be scale up and down (zoom in & out).
 
@@ -133,7 +133,7 @@ Linear     →  ███▒▒░░    (smooth)
 Cubic      →  ██▓▓▒▒░    (very smooth)
 Lanczos    →  ██▓▓▓▒░    (sharp + smooth)
 
-### Rotate an Image
+# Rotate an Image
 
 There are 2 method to rotate an image: 
 * By using the 
