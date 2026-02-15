@@ -1,0 +1,1 @@
+There are several functions that already being simplified by openCV to draw a simple shapes and text. The text also 
