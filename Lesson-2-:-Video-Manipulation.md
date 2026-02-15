@@ -1,0 +1,1 @@
+# Video is a image or frame that being refreshed per mili second at a time
