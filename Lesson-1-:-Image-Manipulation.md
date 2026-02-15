@@ -1,3 +1,7 @@
+# What is an Image:
+
+Image is a sequence of a pixel values that arrange
+
 # Reading an Image:
 
 Before diving into image processing, start by loading your image with the following syntax:
@@ -128,3 +132,8 @@ Area       →  ███▒▒░░░   (smooth when shrinking)
 Linear     →  ███▒▒░░    (smooth)
 Cubic      →  ██▓▓▒▒░    (very smooth)
 Lanczos    →  ██▓▓▓▒░    (sharp + smooth)
+
+### Rotate an Image
+
+There are 2 method to rotate an image: 
+* By using the 
