@@ -1,6 +1,6 @@
 # What is an Image:
 
-Image is a sequence of a pixel values that arrange
+Image in computer is a collection of two-dimensional array of pixel. Each pixel stored the value of height, width, and color intensities either it grayscale or color value (0-255) in RGB (OpenCV using BGR).
 
 # Reading an Image:
 
@@ -141,29 +141,20 @@ There are 2 method to rotate an image:
 * Using the ***cv2.rotate()*** only
 
 ### cv2.getRotationMatrix2D()
+This function use the standard 2D rotation equations:
+
+![2d equation](https://github.com/user-attachments/assets/cb0f2ccb-9323-4277-9760-1a97b7e8f029)
+
+with an additional features in scaling  and specific centered point can be specify.
 
 This function need 3 parameter:
 * center: is an origin to rotate the image (if fail to specify, the origin will be at top-left corner (0,0)
 * angle: The image will rotate in how much degrees.
 * scale: 1 is equal to original image size rather than 0 is shrink and 2 is in zoom in condition.
 
-### Example:
-Given:
-* Original pixel (x,y) = (50,100)
-* tx = 30
-* ty = 20
-Using this formula:
-
-x' = 50+30=80
-y' = 100+20=120
-
-### Example 2:
-
-
-
-So the new position is at: (80,120)
-
 ### cv2.warpAffine()
+Function is use for any image transformation either it translation or rotation. 
+
 This function need 3 parameter:
 * img : Takes the original image matrix
 * matrix : Moves every pixel according to the specify matrix (from cv2.getRotationMatrix2D())
@@ -173,10 +164,46 @@ This function need 3 parameter:
 ```Python
 cv2.getRotationMatrix2D
 ```
-will asign the image matrix according to the parameter
+will asign the image matrix according to the arguments
 ```Python
 cv2.warpAffine()
 ```
 warp things up! 👍 
+
+### Let's check it out below
+
+### Rotation 👇 
+
+<p align="center"><img width="640" height="480" alt="Rotate an image" src="https://github.com/user-attachments/assets/48cda5d6-9a04-4ef8-8bb7-d52bb5a764dd" /></p>
+
+### Let's see how the code works ❓ 
+
+```Python
+import cv2
+```
+👉 cv2.imread is include in cv2 library so need to import it.
+
+```Python
+img = cv2.imread("/home/blythebit18/Desktop/OpenCV_Project/cute_robot.jpg",0)
+```
+👉 ***cv2.imread*** read the image matrix. The location and flags as the arguments.
+
+```Python
+height,width = img.shape[:2]
+center = (width//2, hight//2)
+angle = 10
+scale = 0.5
+```
+👉 Need the center, angle and scale as arguments for the ***cv2.getRotationMatrix2D()*** function
+```Python
+height,width = img.shape[:2]
+```
+👉 img.shape[:2] will gather the height and width information and store it into ***height*** and ***width*** variable.<br>
+👉 [:2] meaning get the first 2 information only (height and width). The 3rd value is number of color channels.
+```Python
+center = (width//2, height//2)
+```
+👉 Calculating the center of an image.
+
 
 ### cv2.rotate()
