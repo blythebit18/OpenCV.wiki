@@ -236,7 +236,10 @@ Result:
 
 ### cv2.rotate()
 
-cv2.rotate is the most simplest method and only for 90degrees rotation only (90,180,270,360).
+cv2.rotate is the most simplest method and only for 90degrees rotation only (90,180).
 
+<p align="center"><img width="640" height="380" alt="cv2 rotate()" src="https://github.com/user-attachments/assets/89093a25-e9f8-4e8a-afc5-402db8c69742" /></p>
+
+<ins>
 
 <hr>
