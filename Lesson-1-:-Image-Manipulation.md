@@ -1,4 +1,4 @@
-# What is an Image:
+# What is an Image ❓ 
 
 Image in computer is a collection of two-dimensional array of pixel. Each pixel stored the value of height, width, and color intensities either it grayscale or color value (0-255) in RGB (OpenCV using BGR).
 
@@ -111,7 +111,7 @@ key = cv2.waitKey(0)
 ### The image is saved in grayscale mode using the ***cv2.imwrite()*** function (Look at the cute robot btw)👇 
 <p align="center"><img width="440" height="380" alt="testing" src="https://github.com/user-attachments/assets/d4bae7a6-a25c-4f38-a329-580730b53177" /></p>
 
-</hr>
+<hr>
 
 # Resize an Image
 
@@ -127,11 +127,13 @@ By the use of cv2.resize() function, the image can be scale up and down (zoom in
 |Choose speed rather than quality| Commonly for zooming and shrinking | Helps to reduce aliasing|more smoother and high quality image| Very high quality result|
 
 
-Nearest    →  ████░░░░   (blocky)
-Area       →  ███▒▒░░░   (smooth when shrinking)
-Linear     →  ███▒▒░░    (smooth)
-Cubic      →  ██▓▓▒▒░    (very smooth)
-Lanczos    →  ██▓▓▓▒░    (sharp + smooth)
+Nearest    →  ████░░░░   (blocky)<br>
+Area       →  ███▒▒░░░   (smooth when shrinking)<br>
+Linear     →  ███▒▒░░    (smooth)<br>
+Cubic      →  ██▓▓▒▒░    (very smooth)<br>
+Lanczos    →  ██▓▓▓▒░    (sharp + smooth)<br>
+
+<hr>
 
 # Rotate an Image
 Rotate an image to a certain point at a specific angle.
@@ -150,7 +152,7 @@ with an additional features in scaling  and specific centered point can be speci
 This function need 3 parameter:
 * center: is an origin to rotate the image (if fail to specify, the origin will be at top-left corner (0,0)
 * angle: The image will rotate in how much degrees.
-* scale: 1 is equal to original image size rather than 0 is shrink and 2 is in zoom in condition.
+* scale: 1 is equal to original image size rather than 0.5 is shrink and 2 is in zoom in condition.
 
 ### cv2.warpAffine()
 Function is use for any image transformation either it translation or rotation. 
@@ -205,5 +207,36 @@ center = (width//2, height//2)
 ```
 👉 Calculating the center of an image.
 
+>[!NOTE]
+>Use ***(height,width)*** when dealing with image data<br>
+>***img.shape*** will give a result of (height,width) which means ***(y,x)***<br>
+>Use ***(x,y)*** when dealing with coordinates
+
+```Python
+rotation_matrix = cv2.getRotationMatrix2D(center,angle,scale)
+```
+👉 calling the ***cv2.getRotationMatrix2D*** function and keep it inside the ***rotation_matrix*** variable.
+
+```Python
+rotated_image = cv2.warpAffine(img,rotation_matrix,(width,height))
+```
+👉 Rotate the image using ***cv2.warpAffine*** function.
+
+```Python
+cv2.imshow('rotated_image',rotated_image)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+👉 Display an image using cv2.imshow()
+
+Result:
+
+<p align="center"><img width="540" height="480" alt="rotated_image" src="https://github.com/user-attachments/assets/dbfd94df-4b4c-4f0e-a15a-e2e18ed5a375"/></p>
+
 
 ### cv2.rotate()
+
+cv2.rotate is the most simplest method and only for 90degrees rotation only (90,180,270,360).
+
+
+<hr>
