@@ -240,6 +240,18 @@ cv2.rotate is the most simplest method and only for 90degrees rotation only (90,
 
 <p align="center"><img width="640" height="380" alt="cv2 rotate()" src="https://github.com/user-attachments/assets/89093a25-e9f8-4e8a-afc5-402db8c69742" /></p>
 
-<ins>
+```Python
+cv2.rotate(filename,rotation_flags)
+```
+<ins>filename</ins>
+* The image matrix variable
+
+<ins>rotation_flags</ins>
+* Able to rotate only at 90 and 180 degrees
+* No cropping
+* Cannot rotate at any angle other than 90 and 180
+
+
+<p align="center"><img height="380" width="350" src="https://github.com/user-attachments/assets/07b3a415-401d-4cca-baec-a4fe229e4b73"></p>
 
 <hr>
