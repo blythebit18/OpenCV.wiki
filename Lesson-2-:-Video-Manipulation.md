@@ -1,4 +1,4 @@
-
+# Reading a Video from the camera
 
 ```Python
 import cv2
