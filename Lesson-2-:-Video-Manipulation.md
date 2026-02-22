@@ -1,1 +1,90 @@
-# Video is a image or frame that being refreshed per mili second at a time
+
+
+```Python
+import cv2
+
+cam = cv2.VideoCapture(0)
+
+while True:
+   ret, frame = cam.read()
+   cv2.imshow('display', frame)
+   if cv2.waitKey(1)===ord('q')
+      break
+
+cam.release()
+cv2.destroyAllWindows()
+```
+
+### Code Breakdown:
+
+```Python
+import cv2
+```
+
+👉 Import the cv2 library to use the ***cv2.VideoCapture***, ***cv2.imshow()*** and other functions to display a video.
+
+```Python
+cam = cv2.VideoCapture(0)
+```
+
+👉 OpenCV will access the camera index 0 
+>[!NOTE]
+> 0 = default camera (usually the main webcam) if you only have 1 camera connected.
+
+```Python
+while True:
+``` 
+👉 Video is a stream of images or frames, not a single image.
+
+```Python
+ret, frame = cam.read()
+```
+
+👉 The function ***cam.read*** return two values: a tuple like (ret,frame)
+* It is unpacking the returned tuple into two variable:
+1. ret = get the first value
+2. frame = get the second value
+
+### What is cam.read() returning ❓ 
+* ret = A boolean that tells whether the frame was read successfully
+* frame = The image frame (a numpy array), or none if the capture failed.
+
+```Python
+cv2.imshow('display,frame)
+```
+👉 Creating a window name display and display a frame (video we get from the ***cam.read()*** function (the frame variable).
+
+```Python
+if cv2.waitKey(1)==ord('q'):
+   break
+```
+👉 Monitor in millisecond for "q" key is being press or not
+👉 If the "q" being pressed, break out the while loop (video stream).
+
+```Python
+cam.relese()
+cv2.destroyAllWindow()
+```
+👉 Release the camera device
+👉 Quit all the windows or any gui involves.
+
+>[!NOTE]
+>This isn't just for OpenCV -- This is general Python feature:
+>```Python
+>x,y = (5,10)
+>print(x) #5
+>print(y) #10
+>```
+
+### Let's see what inside the ***ret*** and ***frame*** variable:
+
+```Python
+print("ret:",ret)
+print("frame shape: ", frame.shape)
+#Result:
+#ret: True
+#frame shape: (480,640,3)
+#480 pixel tall
+#640 pixel wide
+#3 color channels (Blue, Green, Red)
+```
