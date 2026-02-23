@@ -91,7 +91,7 @@ print("frame shape: ", frame.shape)
 
 <hr>
 
-# Moving Video Window
+# Moving Video Windows
 
 ```Python
 cv2.moveWindow('window-name', x,y)
@@ -102,6 +102,12 @@ cv2.moveWindow('window-name', x,y)
 <ins>x,y</ins>
 * x is the horizontal coordinate starting from left-corner of the screen
 * y is the vertical coordinate starting from left-corner of the screen
+
+
+<p align="center"><img width="640" height="480" alt="cv2 moveWindow()" src="https://github.com/user-attachments/assets/1af75144-5ca9-4f14-9261-f4e72ef64845" /></p>
+
+My Funko Pop ✌️ 
+<p align="center"><img width="640" height="380" alt="cv2 moveWindow" src="https://github.com/user-attachments/assets/4202186e-810d-45cc-b6a3-fb416f55692d" /></p>
 
 
 
