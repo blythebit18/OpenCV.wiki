@@ -88,3 +88,23 @@ print("frame shape: ", frame.shape)
 #640 pixel wide
 #3 color channels (Blue, Green, Red)
 ```
+
+<hr>
+
+# Moving Video Window
+
+```Python
+cv2.moveWindow('window-name', x,y)
+```
+<ins>window-name</ins>
+* The name of the window that need to move
+
+<ins>x,y</ins>
+* x is the horizontal coordinate starting from left-corner of the screen
+* y is the vertical coordinate starting from left-corner of the screen
+
+
+
+>[!IMPORTANT]
+>* The window won't move if the window name doen't match
+>* It may cause error when the ***cv2.moveWindow*** function is invokes before ***cv2.imshow()*** or ***cv2.namedWindow*** function
