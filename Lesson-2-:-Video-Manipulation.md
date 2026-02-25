@@ -125,3 +125,8 @@ My Funko Pop ✌️
 >[!IMPORTANT]
 >* The window won't move if the window name doen't match
 >* It may cause error when the ***cv2.moveWindow*** function is invokes before ***cv2.imshow()*** or ***cv2.namedWindow*** function
+
+<hr>
+
+# Resize Video Window
+
