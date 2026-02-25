@@ -106,6 +106,17 @@ cv2.moveWindow('window-name', x,y)
 
 <p align="center"><img width="640" height="480" alt="cv2 moveWindow()" src="https://github.com/user-attachments/assets/1af75144-5ca9-4f14-9261-f4e72ef64845" /></p>
 
+<ins>cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)</ins>
+* frame: The input image
+* COLOR_BGR2GRAY : conversion flags
+* Convert the color from BGR (Blue,Green,Red) to gray (1 color channel)
+
+<ins>cv2.moveWindow('display',0,0)</ins>
+* Moving the window named ***display*** to ***x = 0 & y = 0*** coordinates
+
+<ins>cv2.moveWindow('display',700,0)</ins>
+* Moving the window named ***gray-window*** to ***x = 700 & y = 0*** coordinates
+
 My Funko Pop ✌️ 
 <p align="center"><img width="640" height="380" alt="cv2 moveWindow" src="https://github.com/user-attachments/assets/4202186e-810d-45cc-b6a3-fb416f55692d" /></p>
 
