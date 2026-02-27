@@ -128,5 +128,31 @@ My Funko Pop ✌️
 
 <hr>
 
-# Resize Video Window
+# Resize Video Windows
 
+<ins>cv2.resize(window-name,(fx,fy))
+* The ***window-name*** would be the input source
+* fx for the width either shrink or enlarge
+* fy for the height either shrink or enlarge
+
+<p align="center"><img width="540" height="680" alt="ray-so-export(1)" src="https://github.com/user-attachments/assets/7e9b5efe-5200-48fe-9cb8-dc2a1dc31195" /></p>
+
+### Let's see what we have here?
+
+```Python
+frameSmall = cv2.resize(frame,(320,240))
+graySmall = cv2.resize(gray,(320,240))
+```
+* The frame and gray video was shrink to ***320x240***
+* The shrinked frame is put on variable frameSmall
+* The shrinked gray is put on variable graySmall
+
+```Python
+cv2.imshow('small',frameSmall)
+cv2.imshow('gray-small',graySmall)
+
+cv2.moveWindow('small',0,600)
+cv2.moveWindow('gray-small',400,600)
+```
+* There are 2 new windows with the name of ***small*** and ***gray-small***
+* Both of the window being move ***(cv2.moveWindow)*** according to the exact coordinate.
