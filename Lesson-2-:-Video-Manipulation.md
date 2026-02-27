@@ -156,3 +156,9 @@ cv2.moveWindow('gray-small',400,600)
 ```
 * There are 2 new windows with the name of ***small*** and ***gray-small***
 * Both of the window being move ***(cv2.moveWindow)*** according to the exact coordinate.
+
+There are 4 windows here 👇 
+
+<p align="center"><img width="640" height="380" alt="cv resize()" src="https://github.com/user-attachments/assets/4754bb76-abc5-4900-9569-44634661bb9f" /></p>
+
+
