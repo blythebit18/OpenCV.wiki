@@ -211,4 +211,6 @@ cv2.destroyAllWindows()
 
 <p align="center" ><img width="640" height="380" alt="cam set()" src="https://github.com/user-attachments/assets/d5135716-8a2e-4d3f-9643-4d041dd86bff" /></p>
 
+<hr>
 
+# Saving & Reading a Video file
