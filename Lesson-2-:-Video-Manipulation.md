@@ -134,6 +134,8 @@ My Funko Pop ✌️
 * The ***window-name*** would be the input source
 * fx for the width either shrink or enlarge
 * fy for the height either shrink or enlarge
+* Use an existing frame or sources.
+* Happen after ***cam.read()***
 
 <p align="center"><img width="540" height="680" alt="ray-so-export(1)" src="https://github.com/user-attachments/assets/7e9b5efe-5200-48fe-9cb8-dc2a1dc31195" /></p>
 
@@ -160,5 +162,53 @@ cv2.moveWindow('gray-small',400,600)
 There are 4 windows here 👇 
 
 <p align="center"><img width="640" height="380" alt="cv resize()" src="https://github.com/user-attachments/assets/4754bb76-abc5-4900-9569-44634661bb9f" /></p>
+
+<hr>
+
+# Sets the Camera Capture Resolution
+
+>[!NOTE]
+>* The camera must support the specify resolution
+>* Involving the hardware and driver itself
+>* The resize happens before the ***cam.read()***
+
+```Python
+cam.set(cv2.CAP_PROP_FRAME_WIDTH,dispW)
+cam.set(cv2.CAP_PROP_FRAME_HEIGHT,dispH)
+```
+
+| Feature | cam.set() | cv2.resize() | 
+|---------|-----------|--------------|
+| Affects camera ? | ✔️  | ❌  |
+| Performance | Fast | Slow |
+| When it set ? | Before display | After display |
+| When to use ? | better performace & real-time processing | Need dynamic resolution & multiple display |
+
+Let's see the code
+```Python
+import cv2
+
+cam = cv2.VideoCapture(0)
+
+dispW = 320
+dispH = 240
+
+cam.set(cv2.CAP_PROP_FRAME_WIDTH,dispW)
+cam.set(cv2.CAP_PROP_FRAME_HEIGHT,dispH)
+
+while True:
+	ret, frame = cam.read()
+	print(frame.shape)
+	cv2.imshow('display', frame)
+
+	if cv2.waitKey(1)==ord('q'):
+		break
+cam.release()
+cv2.destroyAllWindows()
+```
+* Normally the display is set at 480 and 640 without using the ***cam.set()*** function
+* The display is set at 240 height and 320 width 👇   
+
+<p align="center" ><img width="640" height="380" alt="cam set()" src="https://github.com/user-attachments/assets/d5135716-8a2e-4d3f-9643-4d041dd86bff" /></p>
 
 
