@@ -214,3 +214,61 @@ cv2.destroyAllWindows()
 <hr>
 
 # Saving & Reading a Video file
+
+```Python
+cv2.VideoWriter(filename, fourcc, fps, video_resolution)
+```
+<ins>filename</ins>
+* The output file name including with format ***(Example: "output.avi" or "video.mp4")***
+
+<ins>fourcc</ins>
+* Need to define the codec flag
+* Created using:
+```Python
+cv2.VideoWriter_fourcc(*'XVID') #Example
+```
+There are several types of codec:
+
+|Codec|Flag|Extension|Notes|
+|-----|----|---------|-----|
+|XVID |'XVID'|.avi|Common & good compatibility|
+|MJPG |'MJPG'|.avi|Large file size & higher raw quality|
+|MP4V |'MP4V'|.mp4| Most compatibility & newest|
+
+<ins>fps</ins>
+* Need to be in float value
+* Need to match with the camera fps for smooth capture
+
+```Python
+fps = cam.get(cv2.CAP_PROP_FPS)
+```
+
+<ins>video_resolution</ins>
+* width and height of the video
+
+<ins>isColor</ins>
+* Optional flag
+* True = Defaul colour
+* False = Grayscale video
+
+```Python
+isColor=True
+```
+Example using the isColor:
+
+```Python
+out = cv2.VideoWriter('gray.avi',fourcc, 20.0, size, isColor=False)
+```
+###Let's see the whole code:
+
+```Python
+import cv2
+
+dispW = 320
+dispH = 240
+
+cam = cv2.VideoCapture(0)
+
+>[!NOTE]
+>Need to create an object 
+```
