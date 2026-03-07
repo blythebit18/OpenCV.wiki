@@ -259,7 +259,7 @@ Example using the isColor:
 ```Python
 out = cv2.VideoWriter('gray.avi',fourcc, 20.0, size, isColor=False)
 ```
-###Let's see the whole code:
+### Let's see the whole code:
 
 ```Python
 import cv2
@@ -269,6 +269,27 @@ dispH = 240
 
 cam = cv2.VideoCapture(0)
 
->[!NOTE]
->Need to create an object 
+cc = cv2.VideoWriter_fourcc(*'XVID')
+
+file = cv2.VideoWriter('/home/blythebit18/Desktop/OpenCV_Project/myRecord.avi',cc,20,(dispW,dispH))
+
+cam.set(cv2.CAP_PROP_FRAME_WIDTH, dispW)
+cam.set(cv2.CAP_PROP_FRAME_HEIGHT, dispH)
+
+while True:
+   ret, frame = cam.read()
+   cv2.imshow('display',frame)
+   cv2.moveWindow('display',0,0)
+   file.write(frame)
+   if cv2.waitKey(1)==ord('q'):
+      break
+cam.release()
+file.release()
+cv2.destroyAllWindows()
 ```
+The video will be automatically appear in the location file:
+
+
+### Let's read a video file
+
+
