@@ -260,29 +260,38 @@ Example using the isColor:
 out = cv2.VideoWriter('gray.avi',fourcc, 20.0, size, isColor=False)
 ```
 ### Let's see the whole code:
+* The code below is for recording a grayscale video by using the ***isColor=False*** flags.
 
+>[!IMPORTANT]
+> * Need to specify the ***isColor=False*** when record in grayscale using the ***using cv2.cvtColor()*** function in the while loop.
+> * If not, there will be an error to open the recorded video.
+> * It also will display an error while recording: 
+> 1. Expected 3 channels but got 1 
+> 2. FFmpeg: Failed to write frame
 ```Python
 import cv2
 
-dispW = 320
-dispH = 240
+dispW = 640
+dispH = 480
 
 cam = cv2.VideoCapture(0)
 
 cc = cv2.VideoWriter_fourcc(*'XVID')
 
-file = cv2.VideoWriter('/home/blythebit18/Desktop/OpenCV_Project/myRecord.avi',cc,20,(dispW,dispH))
+file = cv2.VideoWriter('/home/blythebit18/Desktop/OpenCV_Project/myRecord_gray.avi', cc , 20, (dispW,dispH), isColor=False)
 
 cam.set(cv2.CAP_PROP_FRAME_WIDTH, dispW)
 cam.set(cv2.CAP_PROP_FRAME_HEIGHT, dispH)
 
 while True:
-   ret, frame = cam.read()
-   cv2.imshow('display',frame)
-   cv2.moveWindow('display',0,0)
-   file.write(frame)
-   if cv2.waitKey(1)==ord('q'):
-      break
+	ret, frame = cam.read()
+	gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+	cv2.imshow('gray-display', gray)
+	cv2.moveWindow('gray-display', 0,0)
+	file.write(gray)
+	if cv2.waitKey(1)==ord('q'):
+		break
+
 cam.release()
 file.release()
 cv2.destroyAllWindows()
@@ -295,7 +304,7 @@ cv2.destroyAllWindows()
 The video will be automatically appear in the location file:
 <p align="center"><img width="640" height="380" alt="Ubuntu24 04-2026-03-12-21-53-41" src="https://github.com/user-attachments/assets/3b22b11c-91c2-40bc-8b3f-4f5d6d0ac1e2" /></p>
 
-
+*
 ### Let's read a video file
 
 
