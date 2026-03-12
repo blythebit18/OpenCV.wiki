@@ -287,7 +287,13 @@ cam.release()
 file.release()
 cv2.destroyAllWindows()
 ```
+>[!NOTE]
+> * Need to write the ***file.release()*** function (method). <br>
+> * To close the writing process ***(file.write(frame))*** properly <br>
+> * Same as ***cam.release()*** to avoid any errors.
+
 The video will be automatically appear in the location file:
+<p align="center"><img width="640" height="380" alt="Ubuntu24 04-2026-03-12-21-53-41" src="https://github.com/user-attachments/assets/3b22b11c-91c2-40bc-8b3f-4f5d6d0ac1e2" /></p>
 
 
 ### Let's read a video file
