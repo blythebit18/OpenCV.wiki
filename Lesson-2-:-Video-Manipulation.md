@@ -307,4 +307,12 @@ The video will be automatically appear in the location file:
 *
 ### Let's read a video file
 
+* Video above is playing with 90 milliseconds before showing the next frame (So the video will noticeably slow).
+* Using the cv2.waitKey() to control the time delay.
+* The higher the value, the slower the video.
+* To get the actual fps from a webcam or video file:
 
+```Python
+cam = cv2.VideoCapture(0)
+fps = cam.get(cv2.CAP_PROP_FPS)
+```
