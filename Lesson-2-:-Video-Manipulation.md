@@ -58,25 +58,25 @@ cv2.imshow('display,frame)
 if cv2.waitKey(1)==ord('q'):
    break
 ```
-👉 Monitor in millisecond for "q" key is being press or not
-👉 If the "q" being pressed, break out the while loop (video stream).
+👉 Monitor in milliseconds for the "q" key being pressed or not
+👉 If the "q" key is being pressed, break out of the while loop (video stream).
 
 ```Python
 cam.relese()
 cv2.destroyAllWindow()
 ```
 👉 Release the camera device
-👉 Quit all the windows or any gui involves.
+👉 Quit all the windows or any GUI involves.
 
 >[!NOTE]
->This isn't just for OpenCV -- This is general Python feature:
+>This isn't just for OpenCV -- This is a general Python feature:
 >```Python
 >x,y = (5,10)
 >print(x) #5
 >print(y) #10
 >```
 
-### Let's see what inside the ***ret*** and ***frame*** variable:
+### Let's see what's inside the ***ret*** and ***frame*** variable:
 
 ```Python
 print("ret:",ret)
@@ -97,11 +97,11 @@ print("frame shape: ", frame.shape)
 cv2.moveWindow('window-name', x,y)
 ```
 <ins>window-name</ins>
-* The name of the window that need to move
+* The name of the window that needs to move
 
 <ins>x,y</ins>
-* x is the horizontal coordinate starting from left-corner of the screen
-* y is the vertical coordinate starting from left-corner of the screen
+* x is the horizontal coordinate starting from the left-corner of the screen
+* y is the vertical coordinate starting from the left-corner of the screen
 
 
 <p align="center"><img width="640" height="480" alt="cv2 moveWindow()" src="https://github.com/user-attachments/assets/1af75144-5ca9-4f14-9261-f4e72ef64845" /></p>
@@ -124,16 +124,16 @@ My Funko Pop ✌️
 
 >[!IMPORTANT]
 >* The window won't move if the window name doen't match
->* It may cause error when the ***cv2.moveWindow*** function is invokes before ***cv2.imshow()*** or ***cv2.namedWindow*** function
+>* It may cause an error when the ***cv2.moveWindow*** function is invoked before the ***cv2.imshow()*** or the ***cv2.namedWindow*** function
 
 <hr>
 
 # Resize Video Windows
 
-<ins>cv2.resize(window-name,(fx,fy))
-* The ***window-name*** would be the input source
-* fx for the width either shrink or enlarge
-* fy for the height either shrink or enlarge
+<ins>cv2.resize(window name,(fx,fy))
+* The ***window name*** would be the input source
+* fx for the width, either shrink or enlarge
+* fy for the height, either shrink or enlarge
 * Use an existing frame or sources.
 * Happen after ***cam.read()***
 
@@ -156,7 +156,7 @@ cv2.imshow('gray-small',graySmall)
 cv2.moveWindow('small',0,600)
 cv2.moveWindow('gray-small',400,600)
 ```
-* There are 2 new windows with the name of ***small*** and ***gray-small***
+* There are 2 new windows with the names ***small*** and ***gray-small***
 * Both of the window being move ***(cv2.moveWindow)*** according to the exact coordinate.
 
 There are 4 windows here 👇 
@@ -263,9 +263,9 @@ out = cv2.VideoWriter('gray.avi',fourcc, 20.0, size, isColor=False)
 * The code below is for recording a grayscale video by using the ***isColor=False*** flags.
 
 >[!IMPORTANT]
-> * Need to specify the ***isColor=False*** when record in grayscale using the ***using cv2.cvtColor()*** function in the while loop.
-> * If not, there will be an error to open the recorded video.
-> * It also will display an error while recording: 
+> * Need to specify ***isColor=False*** when recording in grayscale using the ***cv2.cvtColor()*** function in the while loop.
+> * If not, there will be an error opning the recorded video.
+> * It will also display an error while recording: 
 > 1. Expected 3 channels but got 1 
 > 2. FFmpeg: Failed to write frame
 ```Python
