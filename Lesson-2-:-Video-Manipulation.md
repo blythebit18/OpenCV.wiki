@@ -21,15 +21,15 @@ cv2.destroyAllWindows()
 import cv2
 ```
 
-👉 Import the cv2 library to use the ***cv2.VideoCapture***, ***cv2.imshow()*** and other functions to display a video.
+👉 Import the cv2 library to use the ***cv2.VideoCapture***, ***cv2.imshow()***, and other functions to display a video.
 
 ```Python
 cam = cv2.VideoCapture(0)
 ```
 
-👉 OpenCV will access the camera index 0 
+👉 OpenCV will access the primary camera index 0 
 >[!NOTE]
-> 0 = default camera (usually the main webcam) if you only have 1 camera connected.
+> 0 = Default camera (usually the main webcam) if you only have one camera connected.
 
 ```Python
 while True:
@@ -52,7 +52,7 @@ ret, frame = cam.read()
 ```Python
 cv2.imshow('display,frame)
 ```
-👉 Creating a window name display and display a frame (video we get from the ***cam.read()*** function (the frame variable).
+👉 Creating a window name display and displaying a frame (video we get from the ***cam.read()*** function (the frame variable).
 
 ```Python
 if cv2.waitKey(1)==ord('q'):
