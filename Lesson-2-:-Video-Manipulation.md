@@ -304,15 +304,48 @@ cv2.destroyAllWindows()
 The video will be automatically appear in the location file:
 <p align="center"><img width="640" height="380" alt="Ubuntu24 04-2026-03-12-21-53-41" src="https://github.com/user-attachments/assets/3b22b11c-91c2-40bc-8b3f-4f5d6d0ac1e2" /></p>
 
-*
-### Let's read a video file
 
+### Let's read a video file
+```Python
+import cv2
+
+cam = cv2.VideoCapture('/home/blythebit18/Desktop/OpenCV_Project/myRecord_gray.avi')
+
+
+while True:
+	ret, frame = cam.read()
+	print(frame.shape)
+	cv2.imshow('display', frame)
+	
+	if cv2.waitKey(90)==ord('q'):
+		break
+
+cam.release()
+cv2.destroyAllWindows()
+```
 * Video above is playing with 90 milliseconds before showing the next frame (So the video will noticeably slow).
 * Using the cv2.waitKey() to control the time delay.
 * The higher the value, the slower the video.
-* To get the actual fps from a webcam or video file:
+
+<hr>
+
+### To get the actual fps from a webcam or video file:
 
 ```Python
+import cv2
+
 cam = cv2.VideoCapture(0)
+
 fps = cam.get(cv2.CAP_PROP_FPS)
+
+while True:
+	ret, frame = cam.read()
+	print("camera fps:",fps)
+	cv2.imshow('display', frame)
+	
+	if cv2.waitKey(1)==ord('q'):
+		break
+
+cam.release()
+cv2.destroyAllWindows()
 ```
