@@ -15,4 +15,33 @@ cv2.rectangle('windowName',(340,100),(400,170),(0,0,255),5)
 ```Python
 cv2.circle('windowName',(320,240),5,(255,0,0),2)
 ```
+* (320,240) = Coordinate the center of the circle
+* 5 = The radius
+* (255,0,0) = Color of the circle in BGR format
+* 2 = The thickness of the circle
 
+3. Drawing a line:
+```Python
+cv2.line('windowName',(10,10),(630,470),(0,0,0),4)
+```
+* (10,10) = This is the starting coordinate (x,y)
+* (630,470) = This is the ending coordinate (x,y)
+* (0,0,0) = Colour of the line in BGR format
+* 4 = THe line thickness
+
+5. Adding Text:
+```Python
+font = cv2.FONT_HERSHEY_DUPLEX
+cv2.putText(WindowName, 'Text', (20,300),font,1,(0,255,0),3)
+```
+* TEXT = The text we want to put
+* (300,300) = The coordinate of x & y
+* font = The type of font for the text
+* 1 = The size of the text
+* (0,255,0) = Colour of the text in BGR format
+* 3 = The font thickness
+
+There are several types of font below:
+
+|FONT_HERSHEY_SIMPLEX|normal size-sans-rerif font|
+|FONT_HERSHEY_PLAIN|small size sans-serif font|
