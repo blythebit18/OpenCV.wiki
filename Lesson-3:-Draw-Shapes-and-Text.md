@@ -93,3 +93,6 @@ cam.release()
 cv2.destroyAllWindows()
 ```
 
+<p align="center"><img width="640" height="380" alt="Draw shapes and text" src="https://github.com/user-attachments/assets/403d2f15-5713-4af3-b587-010279c4c22a" /></p>
+
+
