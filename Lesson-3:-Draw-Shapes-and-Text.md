@@ -95,4 +95,46 @@ cv2.destroyAllWindows()
 
 <p align="center"><img width="640" height="380" alt="Draw shapes and text" src="https://github.com/user-attachments/assets/403d2f15-5713-4af3-b587-010279c4c22a" /></p>
 
+<hr>
 
+# Draw a bouncing box on live video
+
+```Python 
+import cv2
+
+dispW = 640
+dispH = 480
+
+cam = cv2.VideoCapture(0)
+
+cam.set(cv2.CAP_PROP_FRAME_WIDTH,dispW)
+cam.set(cv2.CAP_PROP_FRAME_HEIGHT,dispH)
+BW =int(.15*dispW)
+BH = int(.25*dispH)
+posX = 10
+posY = 270
+dx = 2
+dy = 2
+
+
+while True:
+	ret, frame = cam.read()
+
+	frame = cv2.rectangle(frame, (posX,posY), (posX+BW,posY+BH),(255,0,0),-1)
+	posX=posX+dx
+	posY=posY+dy
+	if posX <=0 or posX+BW>=dispW:
+		dx=dx*(-1)
+	if posY <=0 or posY+BH>= dispH:
+		dy=dy*(-1)
+	print("position X:", posX)
+	print("position Y:", posY)
+
+	cv2.imshow('display', frame)
+	cv2.moveWindow('display',0,0)
+	if cv2.waitKey(1)==ord('q'):
+		break
+
+cam.release()
+cv2.destroyAllWindows()
+```
