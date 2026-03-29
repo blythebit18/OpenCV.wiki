@@ -29,6 +29,15 @@ cv2.line('windowName',(10,10),(630,470),(0,0,0),4)
 * (0,0,0) = Colour of the line in BGR format
 * 4 = THe line thickness
 
+4. Drawing a arrow line:
+```Python
+cv2.arrowedLine(windowName, (10,470), (630,10), (0,255,255),5)
+```
+* (10,470) = The starting coordinate (x,y)
+* (630,10) = The ending coordinate (x,y)
+* (0,0,0) = Colour of the arrow line in BGR format
+* 5 = The arrow line thickness
+
 5. Adding Text:
 ```Python
 font = cv2.FONT_HERSHEY_DUPLEX
@@ -42,6 +51,45 @@ cv2.putText(WindowName, 'Text', (20,300),font,1,(0,255,0),3)
 * 3 = The font thickness
 
 There are several types of font below:
-
+|Fonts Names|Details|
+|-----------|-------|
 |FONT_HERSHEY_SIMPLEX|normal size-sans-rerif font|
 |FONT_HERSHEY_PLAIN|small size sans-serif font|
+|FONT_HERSHEY_DUPLEX|normal size sans-serif font (more complex than FONT_HERSHEY_SIMPLEX)|
+|FONT_HERSHEY_COMPLEX|normal size serif font|
+|FONT_HERSHEY_TRIPLEX|normal size serif font (more complex than FONT_HERSHEY_COMLPLEX)|
+|FONT_HERSHEY_SCRIPT_SIMPLEX|hand-writing style font|
+|FONT_HERSHEY_SCRIPT_COMPLEX|more complex variant of FONT_HERSHEY_SCRIPT_SIMPLEX|
+|FONT_ITALIC|flag for italic font|
+
+### Let's see the result:
+
+```Python
+import cv2
+
+cam = cv2.VideoCapture(0)
+
+dispW = 640
+dispH = 480
+
+cam.set(cv2.CAP_PROP_FRAME_WIDTH,dispW)
+cam.set(cv2.CAP_PROP_FRAME_HEIGHT, dispH)
+
+
+while True:
+	ret, frame = cam.read()
+	frame=cv2.rectangle(frame, (80,100),(250,170), (0,0,255),5)
+	frame=cv2.circle(frame, (320,240), 50, (255,0,255), -1)
+	frame=cv2.line(frame, (10,10), (630,470), (0,0,0), 5)
+	frame=cv2.arrowedLine(frame, (10,470), (630,10), (0,255,255), 5)
+	fnt=cv2.FONT_HERSHEY_SCRIPT_SIMPLEX
+	frame=cv2.putText(frame,'Ammar Ariff', (20,300),fnt, 1, (0,255,0), 3)
+	cv2.imshow('display', frame)
+	cv2.moveWindow('display', 0,0)
+	if cv2.waitKey(1)==ord('q'):
+		break
+
+cam.release()
+cv2.destroyAllWindows()
+```
+
